@@ -36,6 +36,7 @@ public class CrashFeedback : MonoBehaviour
         foreach (Renderer r in crashes.GetComponentsInChildren<Renderer>())
         {
             if (!r.enabled) continue;
+            if (r is ParticleSystemRenderer || r is TrailRenderer) continue;      // only paint the body, not the effects
             string n = r.gameObject.name.ToLower();
             if (n.Contains("glass") || n.Contains("tire") || n.Contains("hub") || n.Contains("light")
                 || n.Contains("plate") || n.Contains("grille") || n.Contains("mirror")) continue;

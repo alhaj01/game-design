@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e587df02d29c47a3b325a7ff1412726, type: 3}
+  m_Name: CarCatalog
+  m_EditorClassIdentifier: Game::CarCatalog
+  cars:
+  - {fileID: 11400000, guid: 2e4832eab1b424513b277b31a343b8c7, type: 2}
+  - {fileID: 11400000, guid: b4fa5748ad203435b8a1b8af53994363, type: 2}
+  - {fileID: 11400000, guid: fae09d76630804e24a7e32d95cbaf3bf, type: 2}
+  - {fileID: 11400000, guid: d299fca5f39164e25a5873b5a2f4ccd4, type: 2}
+  - {fileID: 11400000, guid: 5358c78287fb844148ae54162eefebef, type: 2}

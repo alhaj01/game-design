@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dcc5bd854edaa4a7fa44c21d877ceed6, type: 3}
+  m_Name: Car_0_Rookie
+  m_EditorClassIdentifier: Game::CarData
+  displayName: Rookie
+  description: Your first car. Easy to drive and easy to park.
+  price: 0
+  modelPrefab: {fileID: 6027383840828329919, guid: 46e2bf2cf3bac4ce7b68c079dbda8527, type: 3}
+  player2Variant: {fileID: 255950536655860129, guid: 15ff1b86c8bb3462cb48e2306140f2d8, type: 3}
+  topSpeed: 1
+  acceleration: 1
+  handling: 1
+  grip: 1

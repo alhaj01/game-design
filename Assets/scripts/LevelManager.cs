@@ -1,19 +1,19 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-// Every level is its own scene: Level1, Level2, Level3, Level4 (see Assets/Scenes).
+// Every level is its own scene: Level1 ... Level5 (see Assets/Scenes).
 // This script sits on the "LevelSystem" object of each scene. It knows which level this scene is,
 // applies that level's time limit and crash limit, and loads the next scene when you park.
-// The layouts themselves are real objects saved in each scene (made by Tools > Build Level Scenes),
-// so you can open any level, move things around in the editor and press Play.
+// The layout (parked cars, barriers, cones, pedestrians, parking spot, player start) is made of normal
+// objects in each scene: open a level, move things around in the editor and press Play.
 public class LevelManager : MonoBehaviour
 {
     public static LevelManager Instance { get; private set; }
     public static int CurrentLevel { get; private set; } = 1;
-    public const int TotalLevels = 4;
-    public const string ScenePrefix = "Level";      // scenes are named Level1 ... Level4
+    public const int TotalLevels = 5;
+    public const string ScenePrefix = "Level";      // scenes are named Level1 ... Level5
 
-    [Header("This level")]
+    [Header("This level (edit per scene)")]
     public int levelNumber = 1;
     public string levelName = "Warm-Up";
     public float timeLimit = 60f;
