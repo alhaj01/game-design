@@ -62,7 +62,7 @@ public class GameManager : MonoBehaviour
     {
         LevelManager lm = LevelManager.Instance;
         if (lm != null && won && lm.IsLastLevel) lm.RestartGame();          // finished everything: start over
-        else SceneManager.LoadScene(SceneManager.GetActiveScene().name);    // otherwise retry this level
+        else SceneManager.LoadScene(SceneManager.GetActiveScene().name);    // otherwise reload this level's scene
     }
 
     void OnGUI()
@@ -71,9 +71,9 @@ public class GameManager : MonoBehaviour
         LevelManager lm = LevelManager.Instance;
 
         float y = 10f;
-        if (lm != null && lm.Current != null)
+        if (lm != null)
         {
-            GUI.Label(new Rect(10, y, 900, 40), "Level " + LevelManager.CurrentLevel + " / " + LevelManager.TotalLevels + ":  " + lm.Current.name);
+            GUI.Label(new Rect(10, y, 900, 40), "Level " + LevelManager.CurrentLevel + " / " + LevelManager.TotalLevels + ":  " + lm.levelName);
             y += 35f;
         }
 

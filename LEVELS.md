@@ -1,16 +1,18 @@
 # Levels, timer, feedback and sound
 
-Open `Assets/Scenes/midterm.unity` and press Play. When you park, the next level loads by itself.
+Open `Assets/Scenes/Level1.unity` and press Play. When you park, the next scene (Level2, Level3, Level4) loads by itself.
+
+**First time only:** run **Tools > Build Level Scenes** in the Unity menu bar. It creates Level1-Level4 from `midterm.unity` and adds them to the Build Profiles scene list.
 After level 4 you get a "YOU WIN" screen, and R starts over from level 1.
 
 ![levels](levels_preview.png)
 
 ## How the levels work
-It is still **one scene**. `LevelManager` (on the new `LevelSystem` object) reads the current level number,
-and when the scene loads it builds that level in code. Level 1 is your original lot, untouched.
-For levels 2-4 it hides the old parked cars and planter, then builds the new layout from `Assets/scripts/LevelData.cs`
-(parked cars, barriers, cones, pedestrians) and moves the parking spot, its curb and its lines, and your car.
-The level number is stored in a static variable, so it survives the scene reload.
+**Each level is its own scene** (`Level1` ... `Level4` in `Assets/Scenes`). The parked cars, barriers, cones, pedestrians,
+parking spot and car start position are real objects saved in each scene, so you can open a level, move things in the
+editor and press Play. `LevelManager` (on the `LevelSystem` object) holds that level's number, name, time and crash limit,
+and loads the next scene with `SceneManager.LoadScene("Level" + n)`.
+`Assets/Editor/LevelSceneBuilder.cs` made the scenes from the numbers in `Assets/scripts/LevelData.cs`; `midterm.unity` is only the template.
 
 | Level | Name | What is hard | Time | Crashes |
 | --- | --- | --- | --- | --- |
@@ -38,8 +40,9 @@ The engine pitch follows your speed. The win sound should be under about 2.5 s b
 (you can change *Next Level Delay* on `LevelManager`).
 
 ## Changing a level
-Everything lives in `Assets/scripts/LevelData.cs`: time limit, crash limit, start position, spot position,
-and lists of parked cars, barriers, cones and pedestrians. Yaw 0 = facing north (+Z), 90 = facing east (+X).
+Quick tweak: open that level's scene and move things, or change time / crashes on `LevelSystem > Level Manager`.
+To regenerate every level from numbers: edit `Assets/scripts/LevelData.cs` (time limit, crash limit, start position, spot position,
+lists of parked cars, barriers, cones and pedestrians) and run **Tools > Build Level Scenes** again (this overwrites Level1-4). Yaw 0 = facing north (+Z), 90 = facing east (+X).
 The spot must stay axis-aligned (not rotated) because `ParkingSpot.cs` checks the car's bounding box.
 
 ## Files

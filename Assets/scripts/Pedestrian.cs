@@ -1,16 +1,22 @@
 using UnityEngine;
 
 // A person who walks back and forth between two points.
-// Built and configured by LevelManager. Hitting one ends the level (see CrashCounter / GameManager).
+// Placed in each level scene by Tools > Build Level Scenes. Hitting one ends the level (see CrashCounter / GameManager).
 [RequireComponent(typeof(Rigidbody))]
 public class Pedestrian : MonoBehaviour
 {
     public float pauseAtEnds = 0.8f;
 
+    // saved in the scene, so you can edit the walk in the Inspector
+    [SerializeField] Vector3 a;
+    [SerializeField] Vector3 b;
+    [SerializeField] float speed = 1.6f;
+    [SerializeField] float startDelay;
+    [SerializeField] Transform visual;
+
     Rigidbody rb;
-    Transform visual;
-    Vector3 a, b, faceDir = Vector3.forward;
-    float speed, startDelay, waitTimer, walkClock;
+    Vector3 faceDir = Vector3.forward;
+    float waitTimer, walkClock;
     bool towardB = true, moving;
 
     public void Setup(Vector3 from, Vector3 to, float walkSpeed, float delay, Transform visualRoot)
@@ -25,6 +31,8 @@ public class Pedestrian : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         rb.isKinematic = true;
         rb.interpolation = RigidbodyInterpolation.Interpolate;
+        Vector3 d = b - a; d.y = 0f;
+        if (d.sqrMagnitude > 0.001f) faceDir = d.normalized;
     }
 
     void FixedUpdate()
